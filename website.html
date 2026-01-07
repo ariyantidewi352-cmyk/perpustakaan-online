@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Perpustakaan Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-container h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        nav ul li a.active {
+            background-color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Konten Utama */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 65vh;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Halaman Beranda */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Halaman Transaksi */
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .form-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        .link-btn {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover {
+            background-color: #d5dbdb;
+        }
+
+        /* Tabel Daftar Transaksi */
+        .table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .table-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-dipinjam {
+            background-color: #ffeaa7;
+            color: #e17055;
+        }
+
+        .status-dikembalikan {
+            background-color: #a3e4d7;
+            color: #1d8348;
+        }
+
+        /* Halaman Profil */
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .profile-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--light-color);
+        }
+
+        .profile-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card .title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-description {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-description h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        /* Halaman Login */
+        .login-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo i {
+            font-size: 4rem;
+            color: var(--secondary-color);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #34495e;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Pesan Error */
+        .error-message {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-error {
+            border-color: var(--accent-color) !important;
+        }
+
+        /* Responsivitas */
+        @media (max-width: 992px) {
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                width: 100%;
+            }
+            
+            .profile-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container, .form-container, .table-container, .profile-card, .app-description, .login-container {
+                padding: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-container h1 {
+                font-size: 1.5rem;
+            }
+            
+            table th, table td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigasi -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <!-- Logo menggunakan placeholder dari Font Awesome -->
+                <i class="fas fa-book-reader fa-2x"></i>
+                <h1>Perpustakaan Online</h1>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#" class="nav-link" data-page="transaction"><i class="fas fa-exchange-alt"></i> Transaksi</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile"><i class="fas fa-info-circle"></i> Profil</a></li>
+                    <li><a href="#" class="nav-link" data-page="login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container">
+        <!-- Halaman Beranda -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h2>Selamat Datang di Perpustakaan Online</h2>
+                <p>Temukan dan pinjam buku favorit Anda dengan mudah dari mana saja. Akses ribuan buku digital dan fisik dengan sistem peminjaman yang modern.</p>
+                <a href="#" class="btn" id="startBtn">Mulai Jelajahi</a>
+            </div>
+            
+            <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">Cara Menggunakan Aplikasi</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Daftar & Login</h3>
+                    <p>Buat akun atau login untuk mengakses semua fitur perpustakaan online.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-search"></i>
+                    <h3>Cari Buku</h3>
+                    <p>Cari buku yang Anda inginkan berdasarkan judul, penulis, atau kategori.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-book"></i>
+                    <h3>Pinjam Buku</h3>
+                    <p>Pilih buku dan lakukan peminjaman dengan menentukan tanggal pengembalian.</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-history"></i>
+                    <h3>Kelola Transaksi</h3>
+                    <p>Pantau status peminjaman dan riwayat transaksi Anda di satu tempat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Transaksi -->
+        <section id="transaction" class="page">
+            <div class="form-container">
+                <h2><i class="fas fa-exchange-alt"></i> Form Transaksi Peminjaman</h2>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Peminjam</label>
+                        <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap">
+                        <div class="error-message" id="namaError">Nama harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="judulBuku">Judul Buku</label>
+                        <input type="text" id="judulBuku" class="form-control" placeholder="Masukkan judul buku">
+                        <div class="error-message" id="judulBukuError">Judul buku harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggalPinjam">Tanggal Peminjaman</label>
+                        <input type="date" id="tanggalPinjam" class="form-control">
+                        <div class="error-message" id="tanggalPinjamError">Tanggal peminjaman harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggalKembali">Tanggal Pengembalian</label>
+                        <input type="date" id="tanggalKembali" class="form-control">
+                        <div class="error-message" id="tanggalKembaliError">Tanggal pengembalian harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kategori">Kategori Buku</label>
+                        <select id="kategori" class="form-control">
+                            <option value="">Pilih Kategori</option>
+                            <option value="Fiksi">Fiksi</option>
+                            <option value="Non-Fiksi">Non-Fiksi</option>
+                            <option value="Pendidikan">Pendidikan</option>
+                            <option value="Teknologi">Teknologi</option>
+                            <option value="Sastra">Sastra</option>
+                        </select>
+                        <div class="error-message" id="kategoriError">Kategori harus dipilih</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Simpan Transaksi</button>
+                </form>
+                
+                <a href="#" class="link-btn" id="daftarTransaksiBtn"><i class="fas fa-list"></i> Lihat Daftar Transaksi</a>
+            </div>
+            
+            <div class="table-container" id="daftarTransaksi" style="display: none;">
+                <h2><i class="fas fa-history"></i> Daftar Transaksi Peminjaman</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Peminjam</th>
+                            <th>Judul Buku</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Tanggal Kembali</th>
+                            <th>Kategori</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaksiTableBody">
+                        <!-- Data transaksi akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Halaman Profil -->
+        <section id="profile" class="page">
+            <div class="profile-container">
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Perpustakaan">
+                    <h2>Perpustakaan Online</h2>
+                    <p class="title">Sistem Manajemen Perpustakaan Digital</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123, Kota Ilmu</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@perpustakaanonline.id</p>
+                </div>
+                
+                <div class="app-description">
+                    <h2>Tentang Aplikasi</h2>
+                    <p>Aplikasi Perpustakaan Online adalah sistem manajemen perpustakaan digital yang memudahkan pengguna dalam mengakses, meminjam, dan mengelola koleksi buku. Dibangun dengan teknologi web modern, aplikasi ini menyediakan pengalaman pengguna yang intuitif dan efisien.</p>
+                    
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Koleksi Lengkap</h3>
+                            <p>Akses ribuan buku digital dan fisik dari berbagai genre dan kategori.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Peminjaman Mudah</h3>
+                            <p>Proses peminjaman buku yang cepat dengan hanya beberapa klik.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Notifikasi Otomatis</h3>
+                            <p>Dapatkan pengingat untuk tanggal pengembalian buku via email.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Akses 24/7</h3>
+                            <p>Akses katalog dan layanan perpustakaan kapan saja dan dari mana saja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Login -->
+        <section id="login" class="page">
+            <div class="login-container">
+                <div class="login-logo">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                
+                <h2>Login ke Akun Anda</h2>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Masukkan email Anda">
+                        <div class="error-message" id="emailError">Email harus diisi dengan format yang benar</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Masukkan password Anda">
+                        <div class="error-message" id="passwordError">Password harus diisi (minimal 6 karakter)</div>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="remember">
+                        <label for="remember" style="margin-bottom: 0;">Ingat saya</label>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </form>
+                
+                <div class="form-footer">
+                    <p>Belum punya akun? <a href="#" id="registerLink">Daftar di sini</a></p>
+                    <p><a href="#">Lupa password?</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Perpustakaan Online</h3>
+                <p>Sistem manajemen perpustakaan digital terintegrasi untuk memudahkan akses informasi dan pengetahuan.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Link Cepat</h3>
+                <a href="#" class="footer-link" data-page="home">Beranda</a>
+                <a href="#" class="footer-link" data-page="transaction">Transaksi</a>
+                <a href="#" class="footer-link" data-page="profile">Profil Aplikasi</a>
+                <a href="#" class="footer-link" data-page="login">Login</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Kontak Kami</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123, Kota Ilmu</p>
+                <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                <p><i class="fas fa-envelope"></i> info@perpustakaanonline.id</p>
+                <p><i class="fas fa-clock"></i> Buka 24/7 Online</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Aplikasi Perpustakaan Online. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data transaksi contoh
+        let transaksiData = [
+            { nama: "Andi Saputra", judul: "Pemrograman JavaScript", tglPinjam: "2023-10-01", tglKembali: "2023-10-15", kategori: "Teknologi", status: "dikembalikan" },
+            { nama: "Budi Santoso", judul: "Sejarah Indonesia", tglPinjam: "2023-10-05", tglKembali: "2023-10-19", kategori: "Pendidikan", status: "dipinjam" },
+            { nama: "Citra Dewi", judul: "Laskar Pelangi", tglPinjam: "2023-09-20", tglKembali: "2023-10-04", kategori: "Fiksi", status: "dikembalikan" },
+            { nama: "Dian Sari", judul: "Artificial Intelligence", tglPinjam: "2023-10-10", tglKembali: "2023-10-24", kategori: "Teknologi", status: "dipinjam" }
+        ];
+
+        // Navigasi antar halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inisialisasi data transaksi
+            renderTransaksiTable();
+            
+            // Navigasi menu
+            const navLinks = document.querySelectorAll('.nav-link, .footer-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update menu aktif
+                    document.querySelectorAll('.nav-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    if (this.classList.contains('nav-link')) {
+                        this.classList.add('active');
+                    } else {
+                        // Jika klik dari footer, aktifkan menu navigasi yang sesuai
+                        const correspondingNavLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+                        if (correspondingNavLink) {
+                            correspondingNavLink.classList.add('active');
+                        }
+                    }
+                    
+                    // Tutup menu mobile jika terbuka
+                    document.getElementById('navMenu').classList.remove('show');
+                });
+            });
+            
+            // Toggle menu mobile
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.getElementById('navMenu').classList.toggle('show');
+            });
+            
+            // Tombol mulai jelajahi
+            document.getElementById('startBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('transaction');
+                
+                // Update menu aktif
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector('.nav-link[data-page="transaction"]').classList.add('active');
+            });
+            
+            // Tombol daftar transaksi
+            document.getElementById('daftarTransaksiBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('daftarTransaksi').style.display = 'block';
+                window.scrollTo({
+                    top: document.getElementById('daftarTransaksi').offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Form transaksi
+            document.getElementById('transactionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateTransactionForm()) {
+                    // Ambil data dari form
+                    const nama = document.getElementById('nama').value;
+                    const judulBuku = document.getElementById('judulBuku').value;
+                    const tanggalPinjam = document.getElementById('tanggalPinjam').value;
+                    const tanggalKembali = document.getElementById('tanggalKembali').value;
+                    const kategori = document.getElementById('kategori').value;
+                    
+                    // Tambahkan ke data transaksi
+                    transaksiData.unshift({
+                        nama: nama,
+                        judul: judulBuku,
+                        tglPinjam: tanggalPinjam,
+                        tglKembali: tanggalKembali,
+                        kategori: kategori,
+                        status: 'dipinjam'
+                    });
+                    
+                    // Update tabel
+                    renderTransaksiTable();
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Tampilkan pesan sukses
+                    alert('Transaksi berhasil disimpan!');
+                    
+                    // Tampilkan daftar transaksi
+                    document.getElementById('daftarTransaksi').style.display = 'block';
+                    window.scrollTo({
+                        top: document.getElementById('daftarTransaksi').offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Form login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateLoginForm()) {
+                    // Simulasi login berhasil
+                    alert('Login berhasil! Selamat datang di Perpustakaan Online.');
+                    
+                    // Redirect ke halaman beranda
+                    showPage('home');
+                    
+                    // Update menu aktif
+                    document.querySelectorAll('.nav-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelector('.nav-link[data-page="home"]').classList.add('active');
+                }
+            });
+            
+            // Link register
+            document.getElementById('registerLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Fitur pendaftaran akan segera tersedia!');
+            });
+            
+            // Set tanggal default untuk form transaksi
+            const today = new Date();
+            const nextWeek = new Date();
+            nextWeek.setDate(today.getDate() + 7);
+            
+            document.getElementById('tanggalPinjam').valueAsDate = today;
+            document.getElementById('tanggalKembali').valueAsDate = nextWeek;
+            
+            // Validasi real-time untuk form transaksi
+            const transactionInputs = document.querySelectorAll('#transactionForm input, #transactionForm select');
+            transactionInputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateTransactionField(this.id);
+                });
+            });
+            
+            // Validasi real-time untuk form login
+            const loginInputs = document.querySelectorAll('#loginForm input');
+            loginInputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateLoginField(this.id);
+                });
+            });
+        });
+        
+        // Fungsi untuk menampilkan halaman tertentu
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang diminta
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+        
+        // Fungsi untuk merender tabel transaksi
+        function renderTransaksiTable() {
+            const tbody = document.getElementById('transaksiTableBody');
+            tbody.innerHTML = '';
+            
+            transaksiData.forEach(transaksi => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${transaksi.nama}</td>
+                    <td>${transaksi.judul}</td>
+                    <td>${formatDate(transaksi.tglPinjam)}</td>
+                    <td>${formatDate(transaksi.tglKembali)}</td>
+                    <td>${transaksi.kategori}</td>
+                    <td><span class="status status-${transaksi.status}">${transaksi.status === 'dipinjam' ? 'Dipinjam' : 'Dikembalikan'}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Fungsi untuk memformat tanggal
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+        
+        // Validasi form transaksi
+        function validateTransactionForm() {
+            let isValid = true;
+            
+            // Validasi setiap field
+            const fields = ['nama', 'judulBuku', 'tanggalPinjam', 'tanggalKembali', 'kategori'];
+            fields.forEach(fieldId => {
+                if (!validateTransactionField(fieldId)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+        
+        function validateTransactionField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            let isValid = true;
+            
+            // Reset error
+            field.classList.remove('input-error');
+            errorElement.style.display = 'none';
+            
+            // Validasi berdasarkan field
+            if (fieldId === 'nama' || fieldId === 'judulBuku') {
+                if (!field.value.trim()) {
+                    isValid = false;
+                }
+            } else if (fieldId === 'tanggalPinjam' || fieldId === 'tanggalKembali') {
+                if (!field.value) {
+                    isValid = false;
+                }
+            } else if (fieldId === 'kategori') {
+                if (!field.value) {
+                    isValid = false;
+                }
+            }
+            
+            // Tampilkan error jika tidak valid
+            if (!isValid) {
+                field.classList.add('input-error');
+                errorElement.style.display = 'block';
+            }
+            
+            return isValid;
+        }
+        
+        // Validasi form login
+        function validateLoginForm() {
+            let isValid = true;
+            
+            // Validasi email
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                email.classList.add('input-error');
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                email.classList.remove('input-error');
+                emailError.style.display = 'none';
+            }
+            
+            // Validasi password
+            const password = document.getElementById('password');
+            const passwordError = document.getElementById('passwordError');
+            
+            if (!password.value.trim() || password.value.length < 6) {
+                password.classList.add('input-error');
+                passwordError.style.display = 'block';
+                isValid = false;
+            } else {
+                password.classList.remove('input-error');
+                passwordError.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+        
+        function validateLoginField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            if (fieldId === 'email') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!field.value.trim() || !emailRegex.test(field.value)) {
+                    field.classList.add('input-error');
+                    errorElement.style.display = 'block';
+                    return false;
+                } else {
+                    field.classList.remove('input-error');
+                    errorElement.style.display = 'none';
+                    return true;
+                }
+            } else if (fieldId === 'password') {
+                if (!field.value.trim() || field.value.length < 6) {
+                    field.classList.add('input-error');
+                    errorElement.style.display = 'block';
+                    return false;
+                } else {
+                    field.classList.remove('input-error');
+                    errorElement.style.display = 'none';
+                    return true;
+                }
+            }
+            
+            return true;
+        }
+    </script>
+</body>
+</html>
